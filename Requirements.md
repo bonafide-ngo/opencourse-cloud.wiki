@@ -145,13 +145,18 @@ A mobile-first approach delivered through a responsive web application eliminate
 
 To stay ahead of future technological trends, integrating AI data readiness into the Open Course Cloud could significantly enhance its service management and offerings. The following use cases illustrate potential future applications of AI:
 
-- **Context Awareness**: Implement AI-driven notifications that remind students of upcoming events and deadlines, tailored to their schedules and locations. This feature would ensure students never miss important activities and can plan their day more efficiently.
-  
-- **Optimized Study Plans**: Use AI to analyze students' timetables, course requirements, and personal study habits to suggest personalized, optimized study plans. This would help students manage their workload effectively and improve academic performance.
-  
-- **Affinity Study Groups**: Leverage AI to identify and suggest study groups based on students' academic interests, courses, and learning styles. By connecting students with similar study needs and preferences, this feature would facilitate collaborative learning and peer support, enhancing the overall educational experience.
+### Business importance
 
-Integrating these AI-driven features would not only keep Open Timetable Cloud at the forefront of educational technology but also provide students with a more personalized, efficient, and supportive learning environment.
+The implementation of a **Model Context Protocol (MCP) service** represents a strategic investment in improving the accessibility and value of publicly available academic information. Rather than developing proprietary AI chatbots or AI agents, the objective is to make the institution's academic course data AI-ready so that it can be consumed by a growing ecosystem of external AI applications and digital assistants. As prospective students, researchers, and other stakeholders increasingly use AI-powered tools to discover and compare educational opportunities, exposing academic data through an MCP service ensures that the institution's official information is available, accurate, and easily discoverable. This approach increases the reach and visibility of academic programmes while allowing the institution to retain ownership and governance of its published information.
+
+### Technology importance
+
+From a technology perspective, an MCP service provides a standardized, secure, and scalable mechanism for exposing academic data in a machine-readable format. It enables AI systems to retrieve structured, authoritative information directly from the source rather than relying on web scraping or unstructured web pages. By adopting an open protocol for AI data access, the institution improves interoperability with current and future AI platforms, reduces the complexity of system integrations, and establishes a foundation for consistent data governance. The implementation focuses on making existing academic information accessible and reusable by AI systems without requiring significant changes to existing content management processes.
+
+### Enabling AI rather than building AI
+
+It is important to distinguish this initiative from the development of AI applications. The proposed MCP service is **not** intended to build an institutional AI chatbot, virtual assistant, or autonomous AI agent. Instead, it provides the infrastructure that enables any compliant AI application to securely access publicly available academic information in a standardized manner. This is analogous to publishing a well-designed public API for traditional software applications; however, the MCP service is specifically designed for AI systems that require structured context to answer questions accurately. By focusing on AI data readiness rather than AI application development, the institution creates a future-proof capability that can support a wide range of current and emerging AI technologies without becoming dependent on any single AI platform or vendor.
+
 
 
 

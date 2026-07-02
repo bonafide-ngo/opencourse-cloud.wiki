@@ -142,11 +142,13 @@ A mobile-first approach delivered through a responsive web application eliminate
 ## Search Engine Optimisation (SEO) `HP`
 
 **Steward obs.**
+
 Search Engine Optimisation (SEO) remains an essential component of maximising the visibility and accessibility of the institution's publicly available academic information. By ensuring that course pages are well-structured, use appropriate metadata, and follow SEO best practices, the website becomes more discoverable through search engines, making it easier for prospective students and other stakeholders to find accurate and authoritative information. While SEO improves discoverability through traditional web search, it complements AI data readiness initiatives by ensuring that academic content is optimised for both human users and modern digital discovery platforms.
 
 ## AI Data Readiness `HP`
 
 **Steward obs.**
+
 To stay ahead of future technological trends, integrating AI data readiness into the Open Course Cloud could significantly enhance its service management and offerings. The following use cases illustrate potential future applications of AI:
 
 ### Business importance

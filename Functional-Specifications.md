@@ -65,9 +65,31 @@ The `Modules` tab contains the following table, where each row is linking tot he
 * Department
 * International
 
+## Programme / Course structure `HP`
 
+This page contains the information relevant to the selected Programme and Year.
 
-## Venues `HP`
+* Programme Name
+* Award Type and NFQ Level
+* Course code
+* CAO/MU Apply
+* Notes
+  * Required module
+  * International module
+* Years breakdown
+
+The break down of years may be display a standard Programme structure or a more granual presentation tab-based on relevant Pathways
+
+### Standard structure
+* List of Subjects
+  * Subject notes
+  * Table of modules
+
+### Pathway structure
+* Timetable groups
+  * List of Subjects
+    * Subject notes
+    * Table of modules
 
 The Venues timetable has an unrestricted access and it allows a public user to search the timetable by venue. The page presents a brief introductory text, followed by a multi-step process in a hierarchical order:
 

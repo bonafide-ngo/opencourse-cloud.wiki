@@ -51,14 +51,14 @@ The search results will be organised using a 2-tab system:
 * Programmes
 * Modules
 
-The `Programmes` tab contains the following table, where each row is linking tot he relevant Programme:
+The `Programmes` tab contains the following table, where each row is linking to the relevant Programme:
 
 * Code
 * Name
 * CAO/MU Apply
 * Qualification
 
-The `Modules` tab contains the following table, where each row is linking tot he relevant Module:
+The `Modules` tab contains the following table, where each row is linking to the relevant Module:
 
 * Code
 * Name
@@ -78,18 +78,28 @@ This page contains the information relevant to the selected Programme and Year.
   * International module
 * Years breakdown
 
-The break down of years may be display a standard Programme structure or a more granual presentation tab-based on relevant Pathways
+The break down of years may be display as a standard structure or using a more granular and tab-based structure accordign to eventual Pathways.
 
 ### Standard structure
 * List of Subjects
-  * Subject notes
+  * Subject notes, code, credits, compulsory flag
   * Table of modules
 
 ### Pathway structure
 * Timetable groups
   * List of Subjects
-    * Subject notes
+    * Subject notes, code, credits, compulsory flag
     * Table of modules
+
+### Table of modules
+This table contains the following columns, where each row is linking to the relevant Module:
+
+* Code
+* Name 
+* Credits
+* Semester
+* Compulsory flag
+* International flag
 
 The Venues timetable has an unrestricted access and it allows a public user to search the timetable by venue. The page presents a brief introductory text, followed by a multi-step process in a hierarchical order:
 

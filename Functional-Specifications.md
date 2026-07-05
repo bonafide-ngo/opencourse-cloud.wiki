@@ -42,13 +42,22 @@ Links to ancillary resources can be configured. Examples:
 - Venues and Campus Map
 - Timetables
 
-### Search results
+## Search results `HP`
 
 Search results will be dinamically dysplayed below the search input, rathen than opening a new page, to provide a smooth user experience with fewer clicks. 
 
-- Step 1 - Select Course
-- Step 2 - Select Period(s) (All / Semesters / Weeks)
-- Step 3 - Select Module(s)
+The search results will be organised using a 2-tab system: 
+
+* Programmes
+* Modules
+
+The `Programmes` tab contains the following table:
+
+* Name
+* Code
+* CAO/MU Apply
+* Qualification
+
 
 On submission, the selected criteria get presented in read-only mode and the timetable rendered using a responsive output with tab-days. The user can change the previously selected steps, view the full-week timetable, share or print the timetable.
 

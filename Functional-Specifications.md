@@ -51,15 +51,21 @@ The search results will be organised using a 2-tab system:
 * Programmes
 * Modules
 
-The `Programmes` tab contains the following table:
+The `Programmes` tab contains the following table, where each row is linking tot he relevant Programme:
 
-* Name
 * Code
+* Name
 * CAO/MU Apply
 * Qualification
 
+The `Modules` tab contains the following table, where each row is linking tot he relevant Module:
 
-On submission, the selected criteria get presented in read-only mode and the timetable rendered using a responsive output with tab-days. The user can change the previously selected steps, view the full-week timetable, share or print the timetable.
+* Code
+* Name
+* Department
+* International
+
+
 
 ## Venues `HP`
 

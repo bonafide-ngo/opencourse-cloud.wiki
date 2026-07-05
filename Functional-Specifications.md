@@ -140,11 +140,11 @@ This area is restrictured to the `Registry Staff` and `System Administrators`. H
   * Toggle the Auto-Publish `On/Off` to automatically publish after a successfull **Auto-Sync**. Please note it does not apply to the manual **Sync Now** operation which requires a manual **Publish**.
 
 - Sync Now `HP`
-  * This is an on-demand button to manually trigger the syncronisation between the several timetable data sources and the application staging area. Once synced, the staging data is automatically normalised and stored into the live application database, ready for review and publishing.
+  * This is an on-demand button to manually trigger the syncronisation between the several academic data sources and the application staging area. Once synced, the staging data is automatically normalised and stored into the live application database, ready for review and publishing.
 
 - Sync Logs + View / Draft / Publish / Rollback `MP`
   * Logs of scheduled and on-demand sync precesses with the timestamp and status information. Each record features the follwoing options:
-    - **View** - Preview the selected timetable version
-    - **Draft** - Share the selected timetable version with the Departments for preview
-    - **Publish** - Make the selected timetable version public and available to registered Students
-    - **Rollback** - Restore and publish a previously archived timetable version
+    - **View** - Preview the selected version
+    - **Draft** - Share the selected version with the Departments for preview
+    - **Publish** - Make the selected version public
+    - **Rollback** - Restore and publish a previously archived version

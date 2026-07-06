@@ -87,7 +87,7 @@ Enable printing and PDF exporting through the native browser interface.
 **Steward obs.**
 - Third-party Export to PDF features are unnecessary with modern browser capabilities. Considering a mobile-first approach, the Export to PDF has been surpassed by native screenshots and screensharing feaures.
 
-## Draft View `MP` 
+## Draft View `HP` 
 Allow Admin users (Curriculum Office and System Administrators) to enable a Draft View for the new academic year. 
 
 **Steward obs.**

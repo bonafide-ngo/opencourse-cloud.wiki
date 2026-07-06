@@ -43,10 +43,10 @@ The application must support a multilingual user interface. The system will defa
 The application requires a sleek landing page containing straight input search across the academic programmes and modules, as well as presenting clearly the selected academic year across all application interfaces. The generated search results will be organised by programme and modules with links to the relevant resource.
 
 **Steward obs.**
-- The Department Staff, Registry Staff and System Admins must integrate with an authentication mechanism, such as Single Sign-On (SSO).
+- The Department Staff, Curriculum Office and System Administrators must integrate with an authentication mechanism, such as Single Sign-On (SSO).
 
 **Sponsor obs.**
-- Do not include external links that are out of the control of the Registry Staff (i.e. Elective Streams).
+- Do not include external links that are out of the control of the Curriculum Office (i.e. Elective Streams).
 
 ## Programme `HP`
 The Programme interface allows a user user to view the academic data associated to a specific programme and to drill in and link to the relevant modules, as well as to switch between academic years. 
@@ -88,13 +88,13 @@ Enable printing and PDF exporting through the native browser interface.
 - Third-party Export to PDF features are unnecessary with modern browser capabilities. Considering a mobile-first approach, the Export to PDF has been surpassed by native screenshots and screensharing feaures.
 
 ## Draft View `MP` 
-Allow Admin users to enable a Draft View for the new academic year. 
+Allow Admin users (Curriculum Office and System Administrators) to enable a Draft View for the new academic year. 
 
 **Steward obs.**
-- This feature would allow Department Staff and Registry Staff the prereview the programmes for the upcoming academic year, minimising publishing risks.
+- This feature would allow Department Staff and Curriculum Office to preview the programmes for the upcoming academic year, minimising publishing risks.
 
 ## Management `HP`
-Implement a `Management` interface with access restricted to the Registry Staff and System Administrators only. This interface will be used to monitor the system and configure the application form a business prospective, as required in due course, such as enabling/disabling the access to system, running manual synchs.
+Implement a `Management` interface with access restricted to the Curriculum Office and System Administrators only. This interface will be used to monitor the system and configure the application form a business prospective, as required in due course, such as enabling/disabling the access to system, running manual synchs.
 
 **Steward obs.**
 - A simple system administration approach is recommended, as configuration changes are infrequent.
@@ -105,7 +105,7 @@ Implement a `Management` interface with access restricted to the Registry Staff 
 - Have the option to suspend / restart on-demand the automated publishing/syncing of academic data
 
 ## Admin `HP`
-Implement an `Admin` interface with access restricted to system administrators only. This interface will be used to monitor the system and configure the timetable application form a technical prospective, as required in due course.
+Implement an `Admin` interface with access restricted to System Administrators only. This interface will be used to monitor the system and configure the timetable application form a technical prospective, as required in due course.
 
 **Steward obs.**
 - This interface functions mainly as a technical control panel for the SaaS vendor.
@@ -121,7 +121,7 @@ Get indepth analytics about the usage of the app, trends and behavious. Consider
 ## Analytics
 Evaluating the implementation of a cookie-less analytics service is crucial for monitoring the usage of the timetable application. 
 
-- GoAccess `HP`
+- GoAccess `HP` (not avaialble in a load balanced environment or for a continuous availability architecture)
 - Matomo `HP`
 
 **Sponsor obs.**

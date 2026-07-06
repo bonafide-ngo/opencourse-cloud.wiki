@@ -3,7 +3,7 @@
 This document resumes the main requirements identified during the **Sprint 1 - Analysis Phase**.
 
 ## General `HP`
-The project will operate as an interactive application, dynamically generating content from diverse data sources and providing a user-friendly, interactive interface. The layout will be designed to be flexible, utilizing responsive design principles and supporting customizable themes.
+The project will operate as an interactive application, dynamically generating content from an academic database and providing a user-friendly, interactive interface. The layout will be designed to be flexible, utilizing responsive design principles and supporting customizable themes.
 
 **Steward obs.**
 - Client Framework: Bootstrap will be used for developing the client-side framework.
@@ -12,6 +12,7 @@ The project will operate as an interactive application, dynamically generating c
 
 **Sponsor obs.**
 - Custom Themes: A custom theme must be generated based on a provided style guide.
+- Custom Name: Possibility to name the application differently on deployment (i.e. Programme Directory) 
 
 ## Data `HP`
 The application must be capable of reading from a bespoke academic database, and decoupling the source of data from the presentation layer.
@@ -20,7 +21,7 @@ The application must be capable of reading from a bespoke academic database, and
 - Universal Data Interface: A universal data interface is required to normalize non-standard data feeds and sources, ensuring compatibility and reliability. 
 
 **Sponsor obs.**
-- Risk Minimization: The system should enable the integration of academic data from a non-standard data source while minimizing the risks associated with unconventional data changes. The decoupling of source of data and the presentatin layer to be implemented.
+- Risk Minimization: The system should enable the integration of academic data from a custom datamodel while minimizing the risks associated with unconventional data changes. The decoupling of source of data and the presentatin layer to be implemented.
 
 ## Accessibility `HP`
 The application must meet the accessibility standard [WCAG 2.1](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1) up to level **AA**.
@@ -36,7 +37,7 @@ The application must support a multilingual user interface. The system will defa
 
 **Sponsor obs.**
 - Initially, the system will require support for English (en) and Irish (ga) `HP`. Further languages can be considered `LP`.
-- Although providing a multilingual user interface is mandatory, the system must be flexible enough to accommodate a single neutral language for the data source (i.e., English only). For example, programmes, subjects, pathways and modules may have a single name and description that remains consistent across the educational institute.
+- Although providing a multilingual user interface is mandatory, the system must be flexible enough to accommodate a single neutral language for the data source (i.e., English only). For example, programmes, pathways, subjects and modules may have a single name and description that remains consistent across the educational institute.
 
 ## Landing page `HP`
 The application requires a sleek landing page containing straight input search across the academic programmes and modules, as well as presenting clearly the selected academic year across all application interfaces. The generated search results will be organised by programme and modules with links to the relevant resource.
@@ -56,7 +57,7 @@ N.B. The interface may return an error if no programme is found when changing ac
 - Data will be sanitised before rendering.
 
 **Sponsor obs.** `HP`
-- No prospective data should be displayed against the modules.
+- No prospective data should be displayed against the subjects.
 - Data should be formatted according to the original styling coming from the acadmeic database.
 
 ## Module `HP`
@@ -78,7 +79,7 @@ N.B. The interface may return an error if no module is found when changing acade
 Implement a service to share public data via mobile and desktop. On mobile, use native sharing features (e.g., WhatsApp, Messenger); on desktops, provide shareable links.
 
 ## Timetable link `HP`
-While embedding timetables may sounds desirable, it must be balanced with displaying issues and security concerns, so a strategy using standard links is more suitable, sutainable and secure. The system must integrate with the [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud) to communicate via APIs and generate a link to the Timebableunder each Module, when available.
+While embedding timetables may sounds desirable, it must be balanced with displaying issues and security concerns, so a strategy using standard links is more suitable, sutainable and secure. The system must integrate with the [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud) to communicate via APIs and generate a link to the Timebable under each Module, when available.
 
 ## Print / PDF `HP`
 Enable printing and PDF exporting through the native browser interface.
@@ -87,13 +88,10 @@ Enable printing and PDF exporting through the native browser interface.
 - Third-party Export to PDF features are unnecessary with modern browser capabilities. Considering a mobile-first approach, the Export to PDF has been surpassed by native screenshots and screensharing feaures.
 
 ## Draft View `MP` 
-Allow Admin users to enable a Draft View, where data is sourced from a staging environment. 
-
-**Sponsor obs.**
-- Implementing a staging environment or an alternative draft-mode will require carefull consideration based on the data architecture and data flow. 
+Allow Admin users to enable a Draft View for the new academic year. 
 
 **Steward obs.**
-- This feature would allow Department Staff and Registry Staff the prereview the programems for the upcoming academic year, minimising publishing risks.
+- This feature would allow Department Staff and Registry Staff the prereview the programmes for the upcoming academic year, minimising publishing risks.
 
 ## Management `HP`
 Implement a `Management` interface with access restricted to the Registry Staff and System Administrators only. This interface will be used to monitor the system and configure the application form a business prospective, as required in due course, such as enabling/disabling the access to system, running manual synchs.

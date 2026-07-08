@@ -1,6 +1,6 @@
 [Home](Home) / [Data Architecture](Data-Architecture)
 
-This page presents a data architecture option to syncronise, normalise, denormalise and integrate a bespoke data source with the **Open Course Cloud** application. The data process will work as a `GET` where the application fetches the source data, rather than a `PUT` where the source data is pushed to the application:
+This page presents a data architecture option to syncronise, normalise, denormalise and integrate a bespoke data source with the **Open Course Cloud** application. The data process will work as a `GET - Sync` where the application fetches the source data, rather than a `PUT` where the source data is pushed to the application:
 
 ## Matrices
 
@@ -21,7 +21,7 @@ This page presents a data architecture option to syncronise, normalise, denormal
 | Sponsor's Curriculum Office | _Low_ | Trigger the Suspend / Rollback |
 | Stewardhip | `High` | Ensure a good SLA for the SaaS solution | 
 
-## Option 4. GET - Sync
+## GET - Sync
 
 A secure VPN connection is created between the Sponsor and the Open Course Cloud infrastructure.
 The application will be configured to have both a scheduled ingest of data and the option for on-demand synch of data through the Open Course Cloud - Admin Panel. The data will be consumed into a staging database and an automated process will commence to ingest and transform the data and make it available for the application.

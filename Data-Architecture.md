@@ -61,6 +61,6 @@ Two examples showcasing potential infrastructures between the Sponsor's and SaaS
 
 See reasoning in [Non Functional Specifications - Availability](https://github.com/bonafide-ngo/opencourse-cloud/wiki/Non-Functional-Specifications#availability-hp)
 
-<img width="1550" height="666" alt="HA Infrastructure" src="https://github.com/user-attachments/assets/317ab3ac-75df-4855-bf5c-ba9856119e1c" />
+<img alt="HA Infrastructure" src="https://github.com/user-attachments/assets/317ab3ac-75df-4855-bf5c-ba9856119e1c" />
 
-<img width="1550" height="1423" alt="Hybrid Infrastructure" src="https://github.com/user-attachments/assets/c6ce6c8f-16f0-4079-956e-4702b9704fe8" />
+<img alt="Hybrid Infrastructure" src="https://github.com/user-attachments/assets/c6ce6c8f-16f0-4079-956e-4702b9704fe8" />

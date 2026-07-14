@@ -54,3 +54,13 @@ The application will be configured to have both a scheduled ingest of data and t
 | --- | --- | --- |
 | Single source + point of failure of data at source + ODBC | Decoupling the source database from the SaaS solution enable continuity of access to the data from the Web, even in the event of missing the source DB or ODBC | Low |
 | Single VPN + point of failure | Highly stable and standard Site-To-Site VPN to be implemented, aimed to reduce complex networking configurations and limiting to DB tunneling only. The Saas decoupled solution enable continuity of access to the data from the Web, even in the event of missing the VPN | Low |
+
+## Infrastructure diagrams
+
+Two examples showcasing potential infrastructures between the Sponsor's and SaaS solution.
+
+See reasoning in [Non Functional Specifications - Availability](https://github.com/bonafide-ngo/opencourse-cloud/wiki/Non-Functional-Specifications#availability-hp)
+
+<img width="1550" height="666" alt="HA Infrastructure" src="https://github.com/user-attachments/assets/317ab3ac-75df-4855-bf5c-ba9856119e1c" />
+
+<img width="1550" height="1423" alt="Hybrid Infrastructure" src="https://github.com/user-attachments/assets/c6ce6c8f-16f0-4079-956e-4702b9704fe8" />

@@ -35,7 +35,7 @@ A consistent footer is provided across all system pages. The footer provides 5 c
 
 The Landing Page, aka Home, is the main entry point to the application. It provides the main navigation menu with an easy and intuitive search functionality. The search is a free-text input and is accompanied by a card with some basic search tips. To provide extra clarify to the user, the search will avail of an additional selector for the academic year, defaulting to the current academic year.
 
-While the academic year dropdown selector is always available in the Header section for ease of identification and switch, it gets also repeated next to the search input to enhance the user experience. 
+While the academic year dropdown selector is always available in the Header section for ease of identification and switch, it also can get repeated next to the search input to enhance the user experience. 
 
 Links to ancillary resources can be configured. Examples:
 
@@ -49,6 +49,8 @@ Links to ancillary resources can be configured. Examples:
 Search results will be dynamically dysplayed below the search input, rather than opening a new page, to provide a smooth user experience with fewer clicks. Users can search for programmes, subjects and modules, using natual language thanks to the proposed usage of a semantic search engine.
 
 The search results will be organised using a 2-tab system of Programmes and Modules. Please note that searching for subjects will produce a list of relevant programmes and modules instead of returning a list of subjects, a subject are rather consider a sort of virtual aggregator of modules by a programme.
+
+Unique matches of a programme code or module code will generate a list of relevant associated records, such as programmes and modules, rather than taking the user directly to the signle record.
 
 The `Programmes` tab contains the following table, where each row is linking to the relevant Programme:
 
@@ -73,9 +75,9 @@ This page contains the information relevant to the selected Programme and Year.
 
 * Programme Name
 * Award Type and NFQ Level
-* Course code
+* Qualification code
 * CAO/MU Apply
-* Notes
+* Glossary of terms
   * Required module
   * International module
 * Years breakdown
@@ -111,6 +113,7 @@ This page contains the information relevant to the selected Module and Year. Ple
 * International
 * Coordinator
 * Overview
+* Pre-requisites
 * Learning outcomes
 * Teaching & Learning methods
 * Assessment
@@ -123,7 +126,7 @@ N.B. The Tiemtable section will query via API the [Open Timetable Cloud](https:/
 
 ## Management
 
-This area is restrictured to the `Curriculum Office` and `System Administrators`. Here it will be possible to perform the following essential and routing business operations:
+This area is restrictured to the `Curriculum Office` and `System Administrators` via SSO group management. Here it will be possible to perform the following essential and routing business operations:
 
 - General `HP`
   * Toggle the General `On/Off` status for the application. When `Off`, access to all data is disabled

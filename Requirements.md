@@ -66,7 +66,7 @@ The Module interface allows a user user to view the academic data associated to 
 N.B. The interface may return an error if no module is found when changing academic year. 
 
 **Steward obs.** `LP`
-- A future enhancement to the application is to support Student access. This would allow students to view the programmes and modules in which they are enrolled.
+- A potential future enhancement to the application would be to support Student access. This would allow students to view the programmes and modules in which they are enrolled.
 
 **Steward obs.** `HP`
 - Data will be sanitised before rendering.

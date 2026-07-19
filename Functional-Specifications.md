@@ -43,6 +43,9 @@ Links to ancillary resources can be configured. Examples:
 - Department Guide
 - Campus Map
 - Timetables
+- Visiting Students
+- Glossary
+- Disclaimer
 
 ## Search results `HP`
 

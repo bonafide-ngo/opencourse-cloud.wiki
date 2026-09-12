@@ -1,103 +1,377 @@
-[Home](Home) / [Non Functional Requirements](Non-Functional-Requirements)
+[Home](Home) / [Non-Functional Requirements](Non-Functional-Requirements)
 
-Non Functional Requirements (NFR) cut across the software functionality, spanning across all the modules and features. These requirements go deep into the overall **Architecture**.
+# Non-Functional Requirements
+
+Non-functional requirements (NFRs) apply across the application and define the architectural, operational, security, and quality characteristics of Open Course Cloud. They complement the [Functional Specifications](Functional-Specifications) and provide a common basis for design, implementation, deployment, and acceptance testing.
+
+> **Status notation:** `HP` = high priority; `LP` = lower priority or optional.  
+> Unless explicitly stated otherwise, requirements should be validated in the target deployment environment.
 
 ## Scalability `HP`
 
-Real-time academic data operates under an `on-demand business model`, making it challenging to forecast system loads accurately. The Open Course Cloud is specifically crafted to operate on Virtual Machines (VMs), whether they are hosted on-premises or in the cloud. This setup leverages the on-demand resource consumption model, enabling swift and efficient scaling of resources both up and down.
+Open Course Cloud operates in an on-demand academic-data environment, where usage can vary significantly and may be difficult to forecast. The architecture should therefore support controlled scaling of compute, application, and supporting resources.
 
-The architecture of the system revolves around `Modular Components`, offering flexibility to enable or disable modules based on current business requirements. This modular approach also facilitates seamless integration of new modules, ensuring the system remains future-proof and adaptable throughout its life-cycle. By continuously evolving and expanding its capabilities through modular design, Open Course Cloud maintains agility and scalability in meeting evolving demands and technological advancements.
+The system should:
+
+- Run on virtual machines (VMs), whether hosted on-premises or in the cloud.
+- Support horizontal scaling of stateless client and server components where practical.
+- Support vertical scaling when horizontal scaling is not appropriate or available.
+- Allow resources to be increased or reduced in line with demand, subject to the capabilities of the hosting environment.
+- Avoid unnecessary coupling between application components so that individual components can be scaled, replaced, or disabled independently.
+- Support modular components that can be enabled or disabled according to business requirements.
+- Permit the addition of new modules without requiring major changes to unrelated modules.
+- Document resource assumptions, dependencies, and scaling limitations for each deployment.
+
+Scaling should preserve data consistency, security controls, observability, and compatibility with supported integrations.
 
 ## Performance `HP`
-Open Course Cloud keeps up with the constant increase of internet speed and variety of devices available by offering a full `responsive` and `lightweight` user interface.
 
-Performance is consciously taken in to considerations and features like `asynchronous processing`, `micro services` and `caching` are all implemented to avoid or minimize potential bottlenecks. The system is optimized for low-bandwidth connections through data compression and microservices, ensuring compatibility with a wide range of current mobile and desktop devices.
+Open Course Cloud should provide a responsive and lightweight user experience across supported desktop and mobile devices, including lower-bandwidth connections.
 
-## Flexibility `HP`
+The system should:
 
-The Open Course Cloud is designed to achieve the maximum degree of flexibility by implementing a `Multi-Tier`system architecture, where specialised services are delegated to tiers. Tiers work as an independent module, availing of standard integration mechanisms and protocols, as well as supporting horizontal and vertical scaling.
+- Use responsive web design.
+- Minimise page size, unnecessary requests, and client-side processing.
+- Support asynchronous processing for operations that do not need to block the user interface.
+- Use caching where it reduces latency without serving stale or incorrect academic data.
+- Use compression for suitable responses and static assets.
+- Optimise database queries, indexes, and payload sizes.
+- Avoid making the availability of non-essential services a prerequisite for core page rendering.
+- Provide clear feedback when an operation is still being processed.
+- Remain usable on current supported browsers and devices.
 
-Open Course Cloud is designed on the following tiers:
+## Flexibility and Architecture `HP`
 
-- **Server**: primarily responsible for handling micro-service requests, processing business logic, and interacting with databases, caching mechanism or other storage solutions. It receives requests, processes the necessary data, and sends appropriate responses using well known standards and protocols. This tier ensures secure communication, implements authentication and authorization, and performs data validation and error handling. Additionally, it manages sessions, handles routing, and integrates with third-party services, all while maintaining scalability and performance. This proposed tier is primarly based on [PHP](https://en.wikipedia.org/wiki/PHP), the popular, efficient and consolidated open source engine.
+Open Course Cloud should use a multi-tier architecture in which specialised responsibilities are separated into independently maintainable components. Tiers should communicate through interfaces and standard protocols.
 
-- **Client**: it is responsible for presenting a responsive and user-friendly interface to users. It uses web technologies such as HTML5, CSS and JavaScript, leveraging the [Bootstrap](https://en.wikipedia.org/wiki/Bootstrap_(front-end_framework))'s framework to ensure a consistent and visually appealing design across different devices and screen sizes. This tier handles user interactions, such as form submissions, navigation, and dynamic content updates. It also communicates with the Server tier via standard `AJAX` requests to fetch and display data, providing a seamless and interactive user experience while ensuring cross-browser and cross-device compatibility and accessibility [WCAG 2.1](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1).
+The architecture should support:
 
-- **Database**: this is based on open-source solutions such as [MariaDB](https://en.wikipedia.org/wiki/MariaDB) and it is responsible for storing, organizing, and managing data for the application. It handles data definition, manipulation, and querying through SQL commands, ensuring data integrity, consistency, and security. This tier interacts with the Server tier by responding to queries sent from the server, which involve fetching, updating, inserting, or deleting data based on the business logic. The server tier communicates with the database using database connectors or drivers, executing SQL queries and retrieving results to process and send back to the client-side tier. Additionally, the database tier ensures performance optimization through indexing, caching, and query optimization techniques.
+- Independent development and deployment of components where practical.
+- Horizontal and vertical scaling.
+- Replacement of infrastructure components without unnecessary changes to business logic.
+- Clear separation of presentation, business logic, persistence, caching, and integration responsibilities.
+- Centralised configuration for environment-specific settings.
+- Consistent validation, authentication, authorisation, error handling, and observability across services.
 
-- **Cache**: it is responsible for temporarily storing frequently accessed data in memory to reduce the load on the database and speed up data retrieval processes. It interacts with the server-side tier by caching query results, session data, and other computationally expensive data. When a request is received, the server checks the cache first to see if the required data is available, which significantly reduces the time needed to access information. If the data is not in the cache, the server retrieves it from the database, processes it, and then stores a copy in the cache for future requests. This tier is based on the open source [MemCacheD](https://en.wikipedia.org/wiki/Memcached), which is a distributed in memory-caching system to optimize performance by minimizing database hits, reducing latency, and enhancing the overall scalability and responsiveness of the application.
+### Server tier
+
+The Server tier is responsible for:
+
+- Handling API and application requests.
+- Applying business rules and validation.
+- Interacting with databases, caches, and other storage systems.
+- Managing routing and, where applicable, sessions.
+- Integrating with third-party services.
+- Returning consistent responses and errors.
+- Enforcing authentication and authorisation where required.
+- Protecting against invalid, malformed, or abusive requests.
+
+The proposed implementation is primarily based on [PHP](https://www.php.net/).
+
+### Client tier
+
+The Client tier is responsible for:
+
+- Presenting a responsive and accessible user interface.
+- Handling navigation, user interactions, and form submissions.
+- Fetching and displaying dynamic content.
+- Communicating with the Server tier using HTTP-based interfaces.
+- Supporting current, approved browsers and device sizes.
+- Conforming to the applicable accessibility target, currently [WCAG 2.1](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1), unless a deployment specifies a later or stricter standard.
+
+The proposed implementation uses HTML5, CSS, JavaScript, and [Bootstrap](https://getbootstrap.com/).
+
+### Database tier
+
+The Database tier is responsible for:
+
+- Persisting application and synchronised academic data.
+- Enforcing data integrity and consistency.
+- Supporting secure access through controlled database accounts and permissions.
+- Providing efficient querying through appropriate schema design and indexing.
+- Supporting backup, restore, migration, and versioning procedures.
+- Preventing direct client-side access.
+
+The proposed implementation is based on open-source relational database solutions such as [MariaDB](https://mariadb.org/).
+
+### Cache tier
+
+The Cache tier may temporarily store frequently accessed data, session data, or other suitable values to reduce database load and latency.
+
+Caching must:
+
+- Define appropriate expiry and invalidation rules.
+- Avoid exposing data to unauthorised users.
+- Avoid serving outdated academic data beyond the permitted freshness window.
+- Fail safely when the cache is unavailable.
+- Never be treated as the sole source of truth.
+
+The proposed implementation is based on [Memcached](https://memcached.org/).
 
 ## Availability `HP`
-The system is optimised to run in virtual environments, preferably availing of a Software-as-a-Service (SaaS) offering, to minimize any availability issues.
 
-Open Course Cloud is not classified as a `Mission Critical` system, therefore a `High Availability` configuration is desirable and a `Continuous Availability` is only optional. The `Client tier`, `Server tier` and `Cache tier` can eventually be configured to run in a distributed environment, for example availing of a Load Balancer for continuous availability. The `Database tier` can also be configured to run with automatic failover for continuous availability when no third-party database integration or strict dependency is required. 
+Open Course Cloud should be suitable for virtualised deployments, including SaaS, cloud-hosted, and on-premises environments.
 
-Configuring Open Course Cloud for **High Availability (HA)** is the recommended approach because it provides a good balance between cost, reliability, and operational complexity. It offers a strong benefit-to-cost ratio while meeting typical `Recovery Point Objective` (RPO) and `Recovery Time Objective` (RTO) requirements.
+The recommended deployment target is **High Availability (HA)** rather than Continuous Availability (CA), because the application is not normally classified as mission-critical. The final availability design should be selected according to:
 
-Although **Continuous Availability (CA)** may appear to be a more resilient solution, it usually comes with significantly higher infrastructure costs, greater operational complexity, more maintenance effort, and a higher risk of configuration errors. For most Open Course Cloud deployments, these additional costs and risks are unlikely to provide enough practical benefit, especially since the platform is not typically considered a mission-critical system.
+- Business requirements.
+- Required RTO and RPO.
+- Expected usage.
+- Cost.
+- Operational capability.
+- Dependencies on external systems.
 
-One important exception is when an organization deploys Open Course Cloud together with [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud/). In this scenario, it may be beneficial to optimize the overall architecture by sharing parts of the infrastructure, such as the `Client tier`, `Server tier`, and, where appropriate, the `Cache tier`, across both applications in a distributed environment. This shared architecture can reduce infrastructure costs, simplify resource management, and make it more practical to adopt selected Continuous Availability techniques where they provide measurable value. This approach does not prevent the systems from operating independently. If needed, each system can still be separated, moved, or migrated without affecting the overall architecture.
+Where justified, the Client and Server tiers may be distributed behind a load balancer. 
 
-### Recovery Time Objectives (RTO)
+Continuous Availability is optional and should only be adopted where its additional cost and operational complexity provide measurable value.
 
-By availing of a consolidated `Disaster Recovery` (DR) solutions avaialable for virtual environments, it is possibile to optimise the service level for `High Availability` and minimise the duration of time within which the business process must be restored after a disaster in order to avoid unacceptable consequences associated with a break in continuity. Examples of such solution are the implementaion of full virtual snapshots and automated backup and restore services. Such strategy is generarly capable of obtaining an exceptional RTO below the hour, especially when availaing of native Cloud solutions.
+When Open Course Cloud is deployed with [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud/), selected infrastructure components may be shared. Shared infrastructure must not create an unintended runtime dependency: each application should remain independently deployable, maintainable, and recoverable.
 
-### Recovery Point Objectives (RPO)
-RPO (Recovery Point Objective) designates the amount of data that may be lost or need re-entry during service downtime. Since the application functions solely as a viewer for academic data, the RPO becomes largely irrelevant. All academic data is accessed in read-only mode by the application, shifting the responsibility for maintaining an acceptable RPO to the backend and internal systems that store, maintain, and provide the core data.
+### Recovery Time Objective (RTO)
 
-To further optimize RPO, Open Course Cloud can adopt advanced strategies such as distributed replication, synchronization, and data caching. These measures ensure High Availability services even in the event of disruptions to backend or internal data systems.
+By availing of a consolidated Disaster Recovery (DR) solutions avaialable for virtual environments, it is possibile to optimise the service level for `High Availability` and minimise the duration of time within which the business process must be restored after a disaster in order to avoid unacceptable consequences associated with a break in continuity.
+
+The deployment should define an RTO for the service. Virtualisation snapshots, automated backup and restore may reduce recovery time, but the achievable RTO depends on the hosting environment and the size and availability of the required data.
+
+### Recovery Point Objective (RPO)
+
+RPO (Recovery Point Objective) designates the amount of data that may be lost or need re-entry during service downtime. Since the application functions solely as a viewer for academic data, the RPO becomes largely irrelevant. 
+
+The application primarily presents synchronised academic data and does not normally act as the system of record. The acceptable RPO for academic source data is therefore primarily determined by the systems that own and provide that data.
+
+The Open Course Cloud deployment should nevertheless define an RPO for:
+
+- Application configuration.
+- Synchronisation state and logs.
+- Locally stored academic data.
+- Management and audit records, where applicable.
+
+Scheduled backups, and re-synchronisation procedures may reduce the impact of data loss. 
 
 ## Integration `HP`
-The world is increasingly interconnected today, driven by the Internet of Things (IoT). Open Course Cloud leverages `Open Source` solutions to maximize integration, efficiency, and transparency. Additionally, it promotes `Open Data` principles to facilitate information sharing to a certain extent.
 
-The micro services are built on highly efficient and atomic Application Programming Interfaces (APIs), operating on [JSON-RPC 2.0](https://www.jsonrpc.org/specification) and [REST](https://en.wikipedia.org/wiki/REST) protocols via [HTTP](https://en.wikipedia.org/wiki/HTTP) requests. This architecture ensures robust communication and scalability, supporting seamless interactions between components while adhering to modern standards for web services.
+Open Course Cloud should use open standards and interfaces to support integration, interoperability, and maintainability.
 
-## Auditing & Monitoring
-Open Course Cloud can provide auditing and monitoring across different tools: **Logging**, **Tracing**, **Analytics**. The information collected can then be used for monitoring, collecting analytical information, addressing issues, resolving conflicts and to ensure that all the user and system actions are thoroughly recorded and stored properly so that it’s easy to trace and identify the exact sequence of events that happened in the system.
+The system should:
+
+- Expose or consume APIs where integration is required.
+- Support HTTP-based communication.
+- Use JSON for data exchange where appropriate.
+- Support [REST](https://en.wikipedia.org/wiki/REST) and/or [JSON-RPC 2.0](https://www.jsonrpc.org/specification) for suitable service interactions.
+- Validate all inbound data.
+- Apply authentication, authorisation, rate limiting, and transport security to protected interfaces.
+- Define timeout, retry, and failure-handling behaviour for integrations.
+- Avoid exposing internal implementation details through public interfaces.
+- Version interfaces when incompatible changes are introduced.
+
+The timetable integration should use the API of [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud/). Failure or unavailability of that service should not make unrelated course and module information unavailable.
+
+## Auditing and Monitoring `HP`
+
+The system should provide sufficient observability to support operations, troubleshooting, security review, capacity planning, and incident investigation.
+
+Observability should cover:
+
+- **Logging**: application and infrastructure events.
+- **Tracing**: selected requests and user/system activities.
+- **Metrics and analytics**: operational and usage information, subject to privacy requirements.
+- **Alerting**: notification of significant failures or threshold breaches.
+
+Collected information should be protected against unauthorised access and should have defined retention and deletion rules.
 
 ### Logging `HP`
-All system events are automatically logged depending on the selected threshold: `INFO`, `DEBUG`, `ERROR`, `FATAL`. 
-The logs are stored on text-based files to optimise performance and resiliancy also in the event of failing tiers such as database and caching. While all log thresholds are enabled in the development and testing enviornments, the live system collects only `ERROR` and `FATAL` logs.
+
+The system should support configurable log levels, including:
+
+- `DEBUG`
+- `INFO`
+- `WARNING`
+- `ERROR`
+- `FATAL`
+
+Development and testing environments may use more verbose logging. Production logging should use an appropriate level that supports diagnosis without generating unnecessary volume or recording sensitive information.
+
+Logs should:
+
+- Include timestamps and sufficient context to correlate related events.
+- Use a consistent, documented format.
+- Record application and integration failures.
+- Support rotation, retention, and archival procedures.
+- Remain available when the Database or Cache tier is unavailable, where practical.
+- Avoid passwords, authentication secrets, access tokens, and unnecessary personal data.
+- Support correlation or request identifiers without exposing sensitive information.
 
 ### Tracing `HP`
-Some user activities can be automatically traced and recorded in the **Database** providing a full spectrum view of the system utilization.
-Below is an example of possible information:
-* Date and Time
-* User identifier (anonymised)
-* User privilege
-* IP address
-* Geo-location (anonymised)
-* User-Agent
-* API request
 
-### Analytics
-The system can integrate with several analytical tools to automatically compile a wide range information about the interaction and utilisation of the system. The following third-party and open source tools are highly recommended and they fully integrate with Open Course Cloud:
+Selected user and system activities may be recorded to support operational and security investigations. Where stored, records should be limited to the minimum information required.
 
-* [GoAccess](https://goaccess.io/) `HP`: designed to be a fast log analyzer to view Server tier statistics.
-* [Matomo](https://matomo.org/) `LP`: a cookie-less alternative to Google Analytics that protects data and users' privacy.
+Possible fields include:
+
+- Date and time
+- Anonymised or pseudonymised user identifier
+- User privilege or role
+- Source IP address
+- User-Agent
+- API endpoint
+- Request status
+
+Retention, access, anonymisation, and deletion rules must be defined before enabling persistent activity tracing.
+
+### Analytics `LP`
+
+Analytics may be integrated to understand system usage and operational behaviour. Analytics must be configured consistently with the Privacy/GDPR requirements.
+
+Potential tools include:
+
+- [GoAccess](https://goaccess.io/) designed to be a fast log analyzer to view Server tier statistics
+- [Matomo](https://matomo.org/) a cookie-less alternative to Google Analytics that protects data and users' privacy
+
+Analytics must not be enabled or configured in a way that conflicts with consent requirements, institutional policy, or applicable data-protection obligations.
 
 ## Configurability `HP`
-Open Course Cloud is a versatile `White-Label` product, offering full configurability and customization options, ideal for deployment as a SaaS solution. Its front-end interface seamlessly adapts to any style guide through `SCSS` compilation, ensuring cohesive branding and user experience. System settings are easily adjusted using `JSON` configuration, allowing administrators to tailor the application to specific requirements and preferences. This flexibility not only enhances usability but also supports efficient integration into diverse operational environments.
+
+Open Course Cloud should support white-label deployments and environment-specific configuration.
+
+The system should allow authorised operators to configure, as applicable:
+
+- Branding and visual style.
+- Institutional links and ancillary resources.
+- Application notices and operational status.
+- Feature and module activation.
+- Integration endpoints.
+- Cache and synchronisation settings.
+- Logging and analytics settings.
+
+Configuration should be:
+
+- Validated before activation
+- Protected from unauthorised modification
+- Versioned or backed up where operationally important
+- Documented with defaults and permitted values
+- Applied consistently across instances in a distributed deployment
+
+The proposed front-end styling approach uses [SCSS](https://sass-lang.com/).
 
 ## Security `HP`
-The system should included several security features such as `SSL/TLS`, `SSH`, `SSO`, `Data Anonymization`, `Firewall`, `DDOS/WAF` protection. Additional security measures can also be adopted, especially when availing of a Cloud or SaaS deployment.
 
-## Privacy / GDPR `HP`
+The system should apply defence-in-depth security controls appropriate to the deployment and the sensitivity of the information processed.
 
-Open Course Cloud respects the personal privacy rights and it does not, as a rule, collect personal information of any kind unless provided by the user:
+Controls should include, where applicable:
 
-- **Technical data**: technical information is stored and processed in the Open Course Cloud servers, including randomly generated tokens and other material that is technically necessary. Additional technical information is limited to the minimum required to operate the services.
+- HTTPS using current TLS configurations.
+- Secure administration access, including SSH or an equivalent controlled mechanism.
+- SSO integration for protected management functions.
+- Role-based access control and least privilege.
+- Secure session handling.
+- Input validation and output encoding.
+- Protection against common web vulnerabilities.
+- Firewalling and network segmentation.
+- Web Application Firewall (WAF) and DDoS protection where justified.
+- Secure secrets management.
+- Dependency and operating-system patching.
+- Backup protection and restore testing.
+- Security logging and incident-response procedures.
+- Regular vulnerability assessment and penetration testing according to institutional policy.
 
-- **Inputs**: all user inputs are anonymised to ensure the privacy of user activity is maintained. 
+Security controls must not rely solely on client-side validation or obscurity.
 
-- **Cookies**: the system uses only `Essential Cookies` that are strictly necessary to provide the services. Cookies must be enabled for the services to function.
+## Privacy and GDPR `HP`
 
-- **Analytics**: no analytical information based on personal data is collected, processed or stored.
+Open Course Cloud should apply privacy-by-design and data-minimisation principles. The deployment owner remains responsible for confirming the applicable legal basis, notices, retention periods, processor arrangements, and institutional policies.
 
-- **Location**: Open Course Cloud does not access, store, track or share your precise location. Any location information used is anonymized and calculated solely at the continent, country, and city levels.
+Unless required for a documented purpose, the system should not collect personal information.
+
+### Technical data
+
+Technical data may include tokens, session identifiers, request metadata, and other information necessary to operate and secure the service. It should be limited, protected, and retained only for as long as necessary.
+
+### User inputs
+
+User inputs should not be collected or retained beyond the operational purpose. Where activity analysis is required, data should be anonymised or pseudonymised where practical.
+
+### Cookies
+
+The system should use only Essential Cookies with appropriate security attributes that are strictly necessary to provide the services. Cookies must be enabled for the services to function.
+
+### Analytics
+
+No analytical information based on personal data should be collected, processed or stored.
+
+### Location
+
+The system should not access or store precise location unless explicitly required and approved. If approximate location is derived from technical data, it should be minimised, anonymised or aggregated where practical.
 
 ## Extendibility `HP`
-The system is based on modules and features that can be easily enabled or disabled simply through configuration.
-Modularity allows the system to be extended minimizing the risk of compromising any of the existing features.
 
-Open Course Cloud can be used out of the box and has the distinct advantage to be distributed under the **Open Source** [AGPL-3.0 Licence](https://github.com/bonafide-ngo/opencourse-cloud/?tab=AGPL-3.0-1-ov-file#readme). This allows anybody to inspect, review and assess the source code, as well as to change, fix and distribute it following the licence agreement.
+The system should be modular so that features can be enabled, disabled, replaced, or extended with minimal impact on unrelated functionality.
+
+The architecture should:
+
+- Use stable interfaces between modules.
+- Provide migration and rollback procedures for schema changes.
+- Maintain backward compatibility where practical.
+- Document extension points and integration contracts.
+- Keep optional integrations isolated from core functionality.
+- Support independent deployment or upgrade of components where practical.
+
+Open Course Cloud would be distributed as open-source software under the [AGPL-3.0 licence](https://github.com/bonafide-ngo/opencourse-cloud/?tab=AGPL-3.0-1-ov-file#readme). Contributions, modifications, and redistribution must comply with that licence and any applicable third-party licence obligations.
+
+## Maintainability and Operations `HP`
+
+The project codebase should provide sufficient documentation for reliable operation throughout its lifecycle.
+
+Documentation should cover:
+
+- Codebase structure.
+- Pre-requisits.
+- Deployment hardening.
+- Optional Integrations.
+- Configuration and secrets.
+- API bootstraping.
+- API automation.
+- Data model/schema.
+
+Releases should be reproducible where practical and should identify the application version.
+
+## Compatibility and Accessibility `HP`
+
+The application should:
+
+- Support current browsers and devices.
+- Remain usable at supported viewport sizes and zoom levels.
+- Provide keyboard-accessible interactions.
+- Provide meaningful labels, headings, focus states, and error messages.
+- Avoid relying solely on colour, motion, or hover interactions.
+- Provide accessible alternatives for interactive content.
+- Be tested using automated checks and accessibility testing.
+
+The target accessibility standard is [WCAG 2.1](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1), unless the deployment specifies a later or stricter requirement.
+
+## Data Integrity and Synchronisation `HP`
+
+Synchronised academic data should be handled predictably and safely.
+
+The synchronisation process should:
+
+- Validate source data before it is made available.
+- Preserve referential and business-rule integrity.
+- Record synchronisation status, timestamp, source academic year, and outcome.
+- Prevent incomplete or failed synchronisations from being published.
+- Support repeatable processing where practical.
+- Provide a clear rollback or re-synchronisation path.
+- Make the publication state distinguishable from staging or draft data.
+- Detect source-data changes or structural incompatibilities.
+- Protect synchronisation procedure and integration endpoints.
+
+## Testing and Quality Assurance `HP`
+
+The project should use proportionate testing, including:
+
+- Core business rules.
+- Integration tests for database, cache, SSO, and external APIs.
+- End-to-end tests for critical user journeys.
+- Accessibility testing.
+- Performance and load testing.
+- Security testing and dependency scanning.
+- Synchronisation and rollback testing.
+- Browser and device compatibility testing.

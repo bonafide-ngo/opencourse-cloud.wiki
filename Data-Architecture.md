@@ -147,7 +147,7 @@ The implementation should consider the following:
 
 The following diagrams show potential infrastructure arrangements between the Sponsor’s environment and the SaaS solution.
 
-For availability considerations, see [Non-Functional Specifications – Availability](https://github.com/bonafide-ngo/opencourse-cloud/wiki/Non-Functional-Specifications#availability).
+For availability considerations, see [Non-Functional Specifications – Availability](https://github.com/bonafide-ngo/opencourse-cloud/wiki/Non-Functional-Specifications#availability-hp).
 
 ### High-Availability Infrastructure
 

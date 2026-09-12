@@ -4,10 +4,7 @@
 * [Personas](Personas)
 * [Functional Specifications](Functional-Specifications)
 * [Non Functional Specifications](Non-Functional-Specifications)
-<!-- * [Accessibility WCAG 2.1](Accessibility-WCAG-2.1) -->
 * [Data Architecture](Data-Architecture)
-<!-- * [Data Model](Data-Model) -->
-* [TODO](TODO)
 
 ## Prioritisation
 

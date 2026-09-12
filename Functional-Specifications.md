@@ -56,12 +56,12 @@ A consistent footer is provided across all system pages. The footer provides con
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ About              Programmes       Support              Stewardship         │
 │ ─────              ──────────       ───────              ───────────         │
-│ Main website.      Search           Contact us           Stewardship link    │
+│ Main website       Search           Contact us           Stewardship link    │
 │ Campus Map                          Report a bug                             │
 │ Privacy Policy                      Open Source Repository                   │
 │ License                                                                      │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ © Open Course Cloud                                      [Language: EN ▾]    │
+│ © Copyrigths / Trademarks                                     [Language: EN ▾]    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 

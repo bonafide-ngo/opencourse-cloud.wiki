@@ -469,12 +469,192 @@ The implementation should consider the following:
 
 The following diagrams show potential infrastructure arrangements between the Sponsor’s environment and the SaaS solution.
 
+> **Note:** References to AWS and Maynooth University in this diagram are illustrative examples only. The same architecture and security model can be implemented using other cloud providers and remote database or hosting environments, with equivalent services and controls.
+
 For availability considerations, see [Non-Functional Specifications – Availability](https://github.com/bonafide-ngo/opencourse-cloud/wiki/Non-Functional-Specifications#availability-hp).
 
-### High-Availability Infrastructure
+### High-Availability SaaS Cloud Architecture
 
 <img alt="High-availability infrastructure" src="https://github.com/user-attachments/assets/317ab3ac-75df-4855-bf5c-ba9856119e1c" />
 
-### Hybrid Infrastructure
+#### Overview
+
+This diagram illustrates a high-availability architecture for a vendor-hosted SaaS application running in AWS and connecting to a remote database environment.
+
+Users access the SaaS application through the web. Incoming traffic is assigned to a reserved public IP address and passes through multiple security layers before reaching the application instance hosted in AWS.
+
+The application runs inside an AWS high-availability environment and includes:
+
+- The application server
+- An ODBC connection to the remote database
+- Local database and application caching
+- Backup storage
+- Snapshot-based recovery
+
+#### Request flow
+
+1. **Web users** connect to the SaaS application over the internet.
+2. Traffic reaches the AWS **reserved public IP address**.
+3. **AWS Shield** provides network-level protection against common denial-of-service attacks.
+4. Traffic passes through the **AWS firewall**, including DDoS protection and configured LFD security controls.
+5. An **IPsec VPN tunnel** provides encrypted connectivity between AWS and the remote database environment.
+6. The AWS application instance communicates with the remote database through the VPN tunnel using ODBC and database links.
+7. The application uses local caching to improve performance and reduce repeated database requests.
+
+#### Remote database environment
+
+The remote database is hosted in the MU Campus environment rather than in AWS. Database traffic is protected by multiple security layers:
+
+- Database firewall
+- Internal firewall
+- FortiGate perimeter firewall
+- Database links between database systems
+
+The FortiGate device establishes or protects the connection to the AWS environment through the IPsec VPN tunnel.
+
+#### High availability and recovery
+
+The AWS environment is designated as a **High Availability Instance**. The application instance is supported by:
+
+- Database and application caching
+- Scheduled backups
+- Storage snapshots
+- Network and DDoS protection
+- Encrypted private connectivity to the remote database
+
+Backups and snapshots provide recovery options in the event of application, storage, or infrastructure failure.
+
+#### Security model
+
+Security is implemented in layers:
+
+- AWS Shield for DDoS protection
+- AWS firewall controls
+- Additional firewall and LFD protections
+- IPsec encryption for traffic between AWS and the remote database
+- FortiGate and internal firewalls on the database side
+- Restricted database connectivity through ODBC and database links
+
+#### Summary
+
+The architecture separates the public web-facing SaaS application from the remote database environment. AWS provides the externally accessible application hosting, traffic protection, high-availability compute, backups, and snapshots, while the MU Campus environment retains control of the database systems. Encrypted IPsec connectivity securely links both environments for application-to-database communication.
+
+The design is vendor-neutral in principle: AWS, Maynooth University, FortiGate, and the named AWS security services can be replaced with equivalent cloud, hosting, firewall, VPN, backup, and monitoring services from other providers.
+
+
+### Hybrid Continuous-Availability and High-Availability SaaS Architecture
 
 <img alt="Hybrid infrastructure" src="https://github.com/user-attachments/assets/c6ce6c8f-16f0-4079-956e-4702b9704fe8" />
+
+#### Overview
+
+This diagram illustrates a hybrid architecture that combines **continuous availability (CA)** for the public-facing SaaS application with **high availability (HA)** for private application and database services.
+
+The vendor-hosted SaaS solution runs in the AWS Cloud and provides web access to users. It connects securely to a remote database environment hosted in the MU Campus environment. The architecture uses multiple application instances, load balancing, layered security controls, encrypted connectivity, backups, and snapshots to support resilience and operational continuity.
+
+#### Public-facing continuous availability
+
+Web users access the SaaS application through the internet. Incoming traffic follows this path:
+
+1. Users connect through the **Web** entry point.
+2. Traffic is inspected and protected by **AWS Shield**.
+3. Requests are directed to a reserved **Public IP**.
+4. The **AWS Load Balancer** distributes traffic across multiple ephemeral application instances.
+5. Each application instance is protected by firewall controls that include **DDoS protection and LFD** safeguards.
+
+The public-facing application tier is labelled **CA (Continuous Availability) – Public Facing**. Multiple ephemeral instances can serve requests concurrently, allowing traffic to continue to be processed if an individual instance becomes unavailable.
+
+The load balancer provides traffic distribution and supports the addition, removal, or replacement of ephemeral instances without requiring users to connect directly to a specific server.
+
+#### Private-facing high availability
+
+The private-facing tier is labelled **HA (High Availability) – Private Facing**. It contains a protected application or database instance that supports private connectivity to the remote database environment.
+
+Traffic to this tier passes through:
+
+- AWS Shield
+- A second reserved public IP
+- A firewall with DDoS and LFD controls
+- An IPsec connection
+
+The private-facing instance provides ODBC connectivity, database access, and caching capabilities. This tier is separated from the public-facing application instances and is intended for controlled backend communication rather than direct user access.
+
+#### Remote database environment
+
+The remote database environment is hosted in the MU Campus example environment. It includes:
+
+- Database systems
+- Database links
+- A database firewall
+- An internal firewall
+- A FortiGate perimeter firewall
+
+The FortiGate device provides the network boundary for the remote environment and connects to the AWS infrastructure through the IPsec-secured path.
+
+Database communication is therefore protected by multiple firewall layers and encrypted connectivity between the vendor-hosted AWS environment and the remote database systems.
+
+#### Security controls
+
+Security is implemented in multiple layers across both public and private traffic paths:
+
+- **AWS Shield** for protection against common denial-of-service attacks
+- **AWS Load Balancer** for controlled distribution of public traffic
+- **Firewall controls** on the public-facing instances
+- **DDoS and LFD protections**
+- **IPsec encryption** for private connectivity
+- **FortiGate perimeter security**
+- **Internal firewall controls**
+- **Database firewall protection**
+- Restricted database communication through ODBC and database links
+
+#### Backup and recovery
+
+The architecture includes both **backup storage** and **snapshots** to support recovery and operational resilience.
+
+- **Backup** provides a recoverable copy of application or database-related data.
+- **Snapshots** provide point-in-time recovery of the relevant AWS-hosted resources.
+- Snapshots can be used to restore or recreate ephemeral instances when required.
+- Backup and snapshot capabilities complement the availability design by supporting recovery from data corruption, configuration errors, or infrastructure failure.
+
+#### Continuous availability and high availability relationship
+
+The two availability models serve different purposes:
+
+##### Continuous availability
+
+The public-facing tier uses multiple ephemeral instances behind an AWS Load Balancer. This allows the service to continue accepting web requests while instances are added, removed, replaced, or recovered.
+
+##### High availability
+
+The private-facing tier uses a protected, persistent instance and redundant network security controls to maintain reliable access to backend services and the remote database.
+
+##### Combined model
+
+Together, the CA and HA tiers provide:
+
+- Resilient public web access
+- Distribution of traffic across multiple application instances
+- Separation of public and private workloads
+- Secure connectivity to the remote database
+- Reduced impact from individual instance failures
+- Backup and point-in-time recovery capabilities
+- A foundation for continuous operations
+
+#### End-to-end request and data flow
+
+1. A user accesses the SaaS application through the web.
+2. AWS Shield protects the incoming traffic.
+3. The reserved public IP receives the request.
+4. The AWS Load Balancer distributes the request across available ephemeral application instances.
+5. The selected instance processes the request and communicates with backend services as required.
+6. Private backend traffic passes through the private-facing security controls and IPsec connection.
+7. The remote database environment receives authorized requests through the FortiGate, internal firewall, and database firewall layers.
+8. Database responses return through the secured connection to the AWS-hosted application services.
+9. Backups and snapshots provide recovery options for the hosted components.
+
+#### Summary
+
+This architecture combines a continuously available public-facing application tier with a highly available private-facing backend tier. AWS provides the vendor-hosted web access, traffic protection, load balancing, application instances, backups, and snapshots, while the remote database environment remains protected within the MU Campus example environment.
+
+The design supports continuous operations by distributing public traffic across multiple ephemeral instances, while maintaining secure and resilient private connectivity to backend database services. The AWS and MU Campus references are examples only; equivalent services and controls can be implemented across different cloud vendors and enterprise hosting environments.
+

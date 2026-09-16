@@ -353,7 +353,7 @@ Synchronised academic data should be handled predictably and safely.
 
 The synchronisation process should:
 
-- Validate source data before it is made available.
+- Validate complete data transfer before it is made available.
 - Preserve referential and business-rule integrity.
 - Record synchronisation status, timestamp, source academic year, and outcome.
 - Prevent incomplete or failed synchronisations from being published.

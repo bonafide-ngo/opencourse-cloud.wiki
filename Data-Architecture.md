@@ -444,8 +444,8 @@ Validation against source will almost certainly change some cardinalities and ad
 | Source database, source views, or connector become unavailable | Decoupling the source database from the SaaS solution enable continuity of access to the data from the Web, even in the event of missing the source DB or ODBC. Keep a previously published dataset available; monitor synchronisation health; define an escalation and recovery process | Low to Medium |
 | VPN becomes unavailable | Use a stable and standard Site-To-Site VPN to be implemented, aimed to reduce complex networking configurations and limiting to DB tunneling only. The Saas decoupled solution enable continuity of access to the data from the Web, even in the event of missing the VPN | Low to Medium |
 | Source schema or view changes | Version and document the integration contract; test changes before deployment; notify the Stewardship team of planned changes | Medium |
-| Incomplete or invalid source data | Validate data in staging before promotion; reject or quarantine failed imports; provide actionable error logs | Medium |
-| Duplicate or overlapping synchronisations | Use job locking or idempotent processing to prevent concurrent runs from corrupting the published dataset | Medium |
+| Incomplete or invalid source data | Validate complete data transfer to staging before promotion; reject or quarantine failed imports; provide actionable error logs | Medium |
+| Duplicate or overlapping synchronisations | Use job locking to prevent concurrent runs from corrupting the published dataset | Medium |
 | Credentials are compromised | Use dedicated least-privilege credentials; restrict source access by network and database object | High |
 | Sensitive data is transferred unintentionally | Minimise fields at source; use approved views; apply data validation and privacy review; avoid unnecessary retention | High |
 | Rollback data is unavailable when required | Define retention, backup, and versioning policies; test restoration procedures periodically | Medium |

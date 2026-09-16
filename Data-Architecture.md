@@ -98,22 +98,344 @@ The statement that the integration has no privacy or GDPR implications should no
 - The public application reads from the published application schema rather than querying the transactional source system.
 - No external orchestration service is required for this proposed pattern, unless introduced by the final implementation design.
 
-### Logical Data Flow
+## Logical Data Model and Data Flow
 
-```text
-+-----------------------+        Encrypted VPN        +-------------------------+
-| Sponsor Source System | --------------------------> | Open Course Cloud       |
-|                       |                             |                         |
-| Read-only DB views    |                             | Integration / Staging  |
-| or approved interface |                             | Validation & Transform  |
-+-----------------------+                             | Published App Schema   |
-                                                      +------------+------------+
-                                                                   |
-                                                                   v
-                                                      +-------------------------+
-                                                      | Public Web Application  |
-                                                      +-------------------------+
+### What this is
+
+A **logical** model: entities, their attributes and the relationships between them. It describes what the data means, not how it is stored.
+
+It is the high-level overview described in the Phase 1 scope. It is expected to be refined during build as source data is examined in detail, and that refinement is normal rather than a deviation.
+
+### What this is not
+
+| Not covered | Where it belongs |
+|---|---|
+| Physical design — tables, data types, keys, indexing, partitioning | Technical design |
+| Denormalised read structures and caching strategy | Technical design, informed by performance testing |
+| Source-to-target field mapping | Phase 2, once source views are built against the live schema |
+| Validation thresholds and error handling rules | Phase 2, to be agreed with the Curriculum Office |
+
+### Scope assumption
+
+This model assumes **prospective students are not a user group**, per the position agreed after Sprint 1. Accordingly it contains no entities for entry requirements, points, fees, application routes, careers or accreditation.
+
+If that position changes, the model changes with it — those would attach to Programme and would be a material addition. This assumption should be confirmed before the model is relied on.
+
+---
+
+### Entity model
+
+```mermaid
+erDiagram
+    ACADEMIC_YEAR ||--o{ PROGRAMME_INSTANCE : "scopes"
+    ACADEMIC_YEAR ||--o{ SYNC_BATCH : "targets"
+
+    PROGRAMME ||--o{ PROGRAMME_INSTANCE : "published as"
+    PROGRAMME_INSTANCE ||--|{ PROGRAMME_YEAR : "breaks down into"
+
+    PROGRAMME_YEAR ||--o{ PATHWAY : "offers"
+
+    PATHWAY ||--o{ TIMETABLE_GROUP : "organises choice through"
+    TIMETABLE_GROUP ||--o{ SUBJECT_GROUP : "contains"
+    SUBJECT_GROUP ||--|{ SUBJECT_CURRICULUM : "labels"
+    SUBJECT_CURRICULUM ||--o{ SUBJECT : "comprises"
+
+    SUBJECT ||--|{ MODULE_CURRICULUM : "comprises"
+    MODULE ||--o{ MODULE_CURRICULUM : "listed via"
+    DEPARTMENT ||--o{ MODULE : "owns"
+
+    SYNC_BATCH ||--|| PUBLICATION_STATE : "has"
 ```
+
+### Entities
+
+#### Curriculum structure
+
+**ACADEMIC_YEAR**
+The scoping dimension for all published content. Everything a user sees is a view of one academic year.
+
+| Attribute | Note |
+|---|---|
+| Year identifier | e.g. 2026/2027 |
+| Is current active year | The year shown by default when none is specified |
+| Is publicly viewable | Past years remain viewable; the user selects a year as an input |
+| Is open for draft | Whether staff may preview it ahead of publication |
+
+Past academic years stay publicly available rather than being withdrawn. A user reaches them by supplying a year; with no year supplied, the current active year is shown.
+
+**PROGRAMME**
+The enduring identity of a programme of study, independent of any one year.
+
+| Attribute |
+|---|
+| Qualification code |
+| Programme name |
+| CAO / MU Apply code (optional; may be shared across programmes) |
+| Award type and NFQ level |
+| Undergraduate / Postgraduate |
+
+**PROGRAMME_INSTANCE**
+A programme as published for a specific academic year. Structure and content can differ year to year, so the year-specific view is a distinct entity from the programme itself.
+
+**PROGRAMME_YEAR**
+A year of study within a programme instance — Year 1, Year 2 and so on.
+
+Programme duration is held as an attribute of PROGRAMME_INSTANCE rather than derived from the count of years, since part-time and variable-duration programmes will not satisfy the assumption that one programme year equals one calendar year.
+
+**PATHWAY**
+A route through a programme year, where the programme offers alternatives (for example a single major or a joint route). A programme year has at least one pathway; where no choice exists it has exactly one.
+
+**TIMETABLE_GROUP**
+A teaching slot: a set of subjects scheduled concurrently. Because everything within a timetable group is taught at the same time, **a student may select at most one subject from it.**
+
+A timetable group contains **many subject groups**. 
+
+**The constraint therefore spans disciplines.** A student choosing within one timetable group is choosing Geography *or* History *or* another discipline in that slot — not one subject from each.
+
+| Attribute |
+|---|
+| Group name or identifier |
+| Selection rule — at most one subject across the whole group |
+
+> **This is the highest-risk rendering requirement in the structure.** A student sees several discipline headings inside one timetable group. Unless the choose-one boundary is drawn around the timetable group and made visible, the natural reading is that each discipline is separately available — which is wrong, and wrong in a way that affects module registration. Any design for the programme page has to solve this before anything else on it.
+
+**SUBJECT_GROUP**
+A soft, presentational grouping that gathers subject codes under a readable discipline name. *Geography*, for example, contains GY2MJ, GY1V30 and others; each of those subjects in turn contains its own modules.
+
+**It carries no selection semantics.** The choice constraint sits at timetable group, not here. A subject group exists so that a student sees a discipline name rather than a flat list of opaque codes, and it should be rendered as a label rather than as a decision point.
+
+| Attribute |
+|---|
+| Group name — a discipline label, e.g. Geography |
+| Display order |
+
+**SUBJECT**
+A named grouping of modules, identified by a subject code such as GY2MJ. A subject holds many modules.
+
+Compulsory status is **not** held here — they belong to the listing of the subject against a pathway, because both can differ between pathways. See SUBJECT_CURRICULUM.
+
+| Attribute |
+|---|
+| Subject code |
+| Subject name |
+| Notes |
+
+#### Modules
+
+**MODULE**
+A taught unit, and everything true of it in its own right. The substance of a module lives here, not on its placement.
+
+| Attribute |
+|---|
+| Module code |
+| Module name |
+| Owning department |
+| Credits |
+| Semester — 1, 2 or year-long |
+| Graded or ungraded |
+| Pass standard |
+| Whether the result can be capped |
+| Whether resit registration is permitted |
+
+Its narrative content, coordinators, delivery hours, assessment components and dependencies all attach here as separate entities, described below.
+
+**MODULE_CURRICULUM**
+The relationship between a module and a specific subject, for a given academic year. It holds **only** what is true of the module *in that subject* — nothing about the module itself.
+
+| Attribute |
+|---|
+| Academic year |
+| Compulsory — in this subject |
+| Required — in this subject|
+
+The same module listed by two subjects produces two MODULE_CURRICULUM rows with potentially different flags, and one MODULE record shared between them. Its content, credits and assessment are stored once.
+
+The model has two placement associations, one at each level of the structure, and they work the same way:
+
+| Association | Places | Within | Carries |
+|---|---|---|---|
+| SUBJECT_CURRICULUM | a subject | a pathway | compulsory, credits |
+| MODULE_CURRICULUM | a module | a subject, for a year | compulsory, required, international |
+
+**MODULE_CONTENT**
+Typed narrative sections attached to a module: overview, learning outcomes, teaching and learning methods, assessment narrative, autumn supplementals and resits, additional reading.
+
+The **section types are known and fixed**; the **content within each is freeform text in the source system**. Sections are carried through as text without parsing, structure extraction or content validation, and the model must tolerate a section being empty, inconsistently formatted, or carrying markup from the source.
+
+Modelled as typed rows rather than fixed columns so that a new section type can be added without a structural change.
+
+| Attribute |
+|---|
+| Section type |
+| Freeform text content |
+| Display order |
+
+**DELIVERY_HOURS**
+Structured teaching effort by method, with a total.
+
+| Attribute |
+|---|
+| Delivery method — lectures, labs and practicals, tutorials, planned learning activities, independent student activities |
+| Hours |
+
+**ASSESSMENT_COMPONENT**
+Structured assessment breakdown.
+
+| Attribute |
+|---|
+| Assessment type — continuous assessment, university scheduled written examination, other |
+| Option — for example on-campus |
+| Weighting percentage |
+| Duration |
+
+Attributes held on MODULE alongside these: graded or ungraded, pass standard, whether the result can be capped, penalties note, and whether resit registration is permitted.
+
+**Structured and unstructured content coexist on a module**
+
+A module carries both, and the boundary does not fall neatly between sections — it runs *through* them. Several sections pair a freeform narrative with a structured table, so a section cannot be treated as wholly one or the other.
+
+| Section | Structured | Unstructured |
+|---|---|---|
+| Header | Credits, semester, department, coordinators (all on MODULE); international flag (on MODULE_CURRICULUM) | — |
+| Overview | — | Narrative |
+| Learning outcomes | — | Narrative |
+| Teaching and learning | Hours by delivery method, with total | Narrative note on how the module is taught |
+| Assessment | Components with weighting and duration and their total; graded or ungraded; pass standard; capped flag | Description of the continuous assessment; penalties note |
+| Resits | Whether registration is permitted; examination duration and mode | Description of the resit arrangements |
+| Additional reading | — | Narrative |
+| Timetable | Derived at runtime from Open Timetable Cloud | — |
+
+
+**MODULE_DEPENDENCY**
+A typed relationship from one module to another — pre-requisite or co-requisite. Self-referencing on module.
+
+#### People and organisation
+
+**DEPARTMENT**
+Owns modules, and nothing else.
+
+There is **no relationship between department and programme** in this model, stored or derived. Programmes are shared across departments; departments own modules; and a department's modules appear in many programmes. Grouping programmes by department is therefore not meaningful and is not supported.
+
+Department is presented at module level only.
+
+
+**STAFF**
+Named individuals appearing as module coordinators.
+
+**MODULE_COORDINATOR**
+The association between staff and a module. Multi-valued — a module can have several coordinators, each with their own department.
+
+> This is personal data. It should appear explicitly in the processing inventory rather than being covered by a general statement that no personal data is collected.
+
+#### Publication and versioning
+
+**SYNC_BATCH**
+One execution of the ingestion process.
+
+| Attribute |
+|---|
+| Batch identifier |
+| Target academic year |
+| Trigger — scheduled or on-demand |
+| Started and completed timestamps |
+| Outcome — success, validation failure, error |
+| Record counts by entity |
+
+**PUBLICATION_STATE**
+The lifecycle position of a batch's output: staged, draft, published or superseded.
+
+Exactly one batch per academic year is published at any time, but **many academic years are published simultaneously.** Publishing 2026/2027 does not withdraw 2025/2026 — past years remain publicly viewable and are reached by supplying a year.
+
+*Superseded* therefore means an earlier sync of the **same** academic year, retained as a rollback target. It does not mean a previous academic year.
+
+
+### Relationships worth stating explicitly
+
+| Relationship | Cardinality | Note |
+|---|---|---|
+| Programme to CAO / MU Apply code | Many to one, optional | Several programmes may share a code; some have none |
+| Module to subject | Many to many, via MODULE_CURRICULUM | The same module appears in many subjects, on different terms in each |
+| Module to academic year | One to many, via MODULE_CURRICULUM | The year qualifies the module's placement in a subject, not the module itself |
+| Module to module | Many to many, typed | Pre-requisites and co-requisites |
+| Staff to module | Many to many | Multiple coordinators per module, held once regardless of placement |
+
+---
+
+### Data flow
+
+#### Ingestion
+
+```mermaid
+flowchart TD
+    A[Scheduled trigger or Sync Now] --> B[GET]
+    B --> C[Federated read of source views<br/>over Site-to-Site VPN]
+    C --> D[Land raw rows into integration schema<br/>stamped with batch identifier]
+    D --> E[VALIDATE]
+    E -->|Pass| F[BUILD]
+    E -->|Fail| G[Halt ingestion<br/>log failure<br/>leave published version untouched]
+    F --> H[Normalise and promote<br/>into application schema<br/>as a new version]
+    H --> I[State: staged]
+    I --> J{Auto-Publish on?}
+    J -->|Yes, scheduled sync only| K[Publish]
+    J -->|No| L[Await manual action]
+    L --> M[View / Draft / Publish / Rollback]
+    K --> N[Prior version of same year<br/>marked superseded]
+    M --> N
+```
+
+#### The three steps
+
+**GET.** A scheduled job or an on-demand Sync Now, with an academic year selector, triggers the pull. The application reads the source views through federated table definitions over the encrypted Site-to-Site VPN. Access is read-only. Every row lands in the integration schema stamped with the batch identifier, and an archived copy is retained so a batch can be reprocessed without going back to source.
+
+**VALIDATE.** A gate between staging and promotion. Its purpose is that a bad source extract can never reach the published site. On failure the batch halts, the outcome is logged, and the currently published version is left entirely untouched.
+
+The rules themselves need agreeing with the Curriculum Office — specifically whether an incomplete record is omitted, published partially, or blocks the whole batch, and at what threshold. That is a Phase 2 conversation, but the gate's existence is settled.
+
+**BUILD.** A second stored procedure transforms the staged rows into the application schema as a new, complete version of the academic year. Nothing is published by this step; the version arrives in a staged state.
+
+#### Publication lifecycle
+
+| State | Visible to | Reached by |
+|---|---|---|
+| Staged | Nobody | Successful BUILD |
+| Draft | Authenticated staff via SSO, per their permissions | Draft action, or Draft mode toggle for a future year |
+| Published | General public | Publish action, or Auto-Publish after a scheduled sync |
+| Superseded | Restorable only | Replaced by a newer published version **of the same academic year**. Previous academic years are not superseded; they remain published. |
+
+Rollback restores a superseded version of that academic year to published. Because each batch produces a complete version rather than a set of changes, rollback is a state change rather than a reconstruction.
+
+Auto-Publish applies only to scheduled syncs. A manual Sync Now always requires a manual Publish, so an operator who syncs during a busy period cannot publish by accident.
+
+#### Source views
+
+Three read-only views, written by Bona Fide NGO and deployed by MU into the academic database:
+
+| View | Supplies |
+|---|---|
+| Curriculum framework | Programmes, programme years, pathways, timetable groups, subject groups |
+| Subjects | Subjects, their credits and compulsory status, and their module membership |
+| Modules | Modules, content sections, delivery hours, assessment components, coordinators, dependencies |
+
+Placing the business logic in views on the source side keeps the integration layer thin and leaves the interpretation of the curriculum where the domain knowledge sits.
+
+**Open point:** the views originate with Bona Fide NGO but will sit inside MU's database under MU's change control. Maintenance responsibility when the academic database schema changes, and accountability if a view breaks after an upgrade, need to be agreed.
+
+#### Runtime integrations
+
+Neither of these forms part of the sync.
+
+**Open Timetable Cloud.** The module page queries the timetable service by API at page render to establish whether a timetable exists for that module and year. Where one does, a link and venue location are generated. Where none exists, the section renders in its empty state. No timetable data is stored.
+
+**Azure SSO.** Authenticates Curriculum Office and departmental staff and supplies the group membership that determines draft visibility and management permissions.
+
+----
+
+### Note on refinement
+
+This model is drawn from the published Functional Specification and Data Architecture, from the behaviour of the existing Course Finder, and from the agreed sync design. It has not yet been validated against the academic database.
+
+Validation against source will almost certainly change some cardinalities and add attributes — particularly around pathways and timetable groups, where the academic database's own structure will be the deciding factor. That is expected. The purpose of a high-level logical model at this stage is to establish that the requirements are coherent and to give the build something to be measured against, not to be final.
+
 
 ## Risks and Mitigations
 

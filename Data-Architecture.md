@@ -418,7 +418,7 @@ Three read-only views, written by Bona Fide NGO and deployed by MU into the acad
 
 Placing the business logic in views on the source side keeps the integration layer thin and leaves the interpretation of the curriculum where the domain knowledge sits.
 
-**Open point:** the views originate with Bona Fide NGO but will sit inside MU's database under MU's change control. Maintenance responsibility when the academic database schema changes, and accountability if a view breaks after an upgrade, need to be agreed.
+**Open point:** the views originate with Bona Fide NGO but will sit inside MU's database under MU's change control. Maintenance responsibility when the academic database schema changes, and accountability for a view resides with MU.
 
 #### Runtime integrations
 

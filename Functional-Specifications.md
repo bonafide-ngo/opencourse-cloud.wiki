@@ -2,7 +2,7 @@
 
 # Open Course Cloud — Functional Specifications
 
-Functional Specifications outline the Open Course Cloud's expected behavior and functionalities. They also provide a clear guide for developers and stakeholders to ensure the final product meets user needs and functions as intended.
+Functional Specifications outline the Open Course Cloud's expected behaviour and functionalities. They also provide a clear guide for developers and stakeholders to ensure the final product meets user needs and functions as intended.
 
 > The wireframes below are lightweight, low-fidelity front-end sketches are just indicative to support a visual understanding.
 
@@ -61,7 +61,7 @@ A consistent footer is provided across all system pages. The footer provides con
 │ Privacy Policy                      Open Source Repository                   │
 │ License                                                                      │
 ├──────────────────────────────────────────────────────────────────────────────┤
-│ © Copyrigths / Trademarks                                     [Language: EN ▾]    │
+│ © Copyrights / Trademarks                                     [Language: EN ▾]    │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -132,7 +132,7 @@ A semantic search engine is proposed to supports natural-language queries.
 
 The search results will be organised using a 2-tab system of Programmes and Modules. Please note that searching for subjects will produce a list of relevant programmes and modules instead of returning a list of subjects, a subject are rather consider a sort of virtual aggregator of modules by a programme.
 
-Unique matches of a programme code or module code will generate a list of relevant associated records, such as programmes and modules, rather than taking the user directly to the signle record.
+Unique matches of a programme code or module code will generate a list of relevant associated records, such as programmes and modules, rather than taking the user directly to the single record.
 
 ### Wireframe
 
@@ -295,7 +295,7 @@ It includes:
 - Learning outcomes
 - Teaching & Learning methods
 - Assessment
-- Autumn Supplementals/Resits
+- Autumn Supplemental/Resits
 - Additional Reading
 - Co-Requisites
 - Timetable
@@ -318,7 +318,7 @@ It includes:
 │ [Learning Outcomes]                                                          │
 | [Teaching & Learning methods]                                                │
 | [Assessment]                                                                 │
-| [Autumn Supplementals/Resits]                                                │
+| [Autumn Supplemental/Resits]                                                │
 | [Additional Reading]                                                         │
 | [Co-Requisites]                                                              │
 | [Timetable]                                                                  │
@@ -350,26 +350,26 @@ No timetable is currently available for this module.
 
 # Management
 
-This area is restrictured to the `Curriculum Office` and `System Administrators` via SSO group management. Here it will be possible to perform the following essential and routing business operations:
+This area is restricted to the `Curriculum Office` and `System Administrators` via SSO group management. Here it will be possible to perform the following essential and routing business operations:
 
 - General `HP`
   * Toggle the General `On/Off` status for the application. When `Off`, access to all data is disabled
   * Provide a General `Notice` message for the application, mandatory when the General toggle is `Off`, optional otherwise
 
 - Draft `HP`
-  * Toggle the Draft `On/Off` status for the Draft mode. This allows the authorised pesonnell to review the draft version of the new academic year. Privileges depend on the information available from the SSO account.
+  * Toggle the Draft `On/Off` status for the Draft mode. This allows the authorised personnel to review the draft version of the new academic year. Privileges depend on the information available from the SSO account.
 
 - Auto-Sync `HP`
-  * Toggle the Auto-Sync `On/Off` to automatically syncronise the academic data source based on the latest available academic year. The automatic selection of the latest academic year is to facilitate the management and minimise risks during busy periods (i.e. Feb-July).
+  * Toggle the Auto-Sync `On/Off` to automatically synchronise the academic data source based on the latest available academic year. The automatic selection of the latest academic year is to facilitate the management and minimise risks during busy periods (i.e. Feb-July).
 
 - Auto-Publish `HP`
-  * Toggle the Auto-Publish `On/Off` to automatically publish after a successfull **Auto-Sync**. Please note it does not apply to the manual **Sync Now** operation which requires a manual **Publish**.
+  * Toggle the Auto-Publish `On/Off` to automatically publish after a successful **Auto-Sync**. Please note it does not apply to the manual **Sync Now** operation which requires a manual **Publish**.
 
 - Sync Now `HP`
-  * This is an on-demand button, accompanied by a academic year dropdown selector, to manually trigger the syncronisation with the academic data source base don the selected academic year. Once synced, the staging data is automatically normalised and stored into the live application database, ready for review and publishing.
+  * This is an on-demand button, accompanied by a academic year dropdown selector, to manually trigger the synchronisation with the academic data source base don the selected academic year. Once synced, the staging data is automatically normalised and stored into the live application database, ready for review and publishing.
 
 - Sync Logs + View / Draft / Publish / Rollback `HP`
-  * Logs of scheduled and on-demand sync precesses with the timestamp and status information. Each record features the follwoing options:
+  * Logs of scheduled and on-demand sync precesses with the timestamp and status information. Each record features the following options:
     - **View** - Preview the selected version
     - **Draft** - Share the selected version with the Departments for preview
     - **Publish** - Make the selected version public

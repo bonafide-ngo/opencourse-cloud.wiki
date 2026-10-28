@@ -6,7 +6,7 @@ This page describes an option for synchronising, normalising, denormalising, and
 
 The proposed model uses a **`GET – Sync`** approach: Open Course Cloud retrieves data from the source system. The source system does not push data directly into Open Course Cloud through a `PUT` or equivalent operation.
 
-> **Scope:** This document describes a proposed integration pattern. Final implementation details depend on the source database, network policies, data model, governance requirements, and operational capabilities that will need to be agreed by the participating stakeholders in latet stages.
+> **Scope:** This document describes a proposed integration pattern. Final implementation details depend on the source database, network policies, data model, governance requirements, and operational capabilities that will need to be agreed by the participating stakeholders in latest stages.
 
 ## Stakeholder Matrices
 
@@ -258,16 +258,16 @@ The model has two placement associations, one at each level of the structure, an
 | MODULE_CURRICULUM | a module | a subject, for a year | compulsory, required, international |
 
 **MODULE_CONTENT**
-Typed narrative sections attached to a module: overview, learning outcomes, teaching and learning methods, assessment narrative, autumn supplementals and resits, additional reading.
+Typed narrative sections attached to a module: overview, learning outcomes, teaching and learning methods, assessment narrative, autumn supplemental and resits, additional reading.
 
-The **section types are known and fixed**; the **content within each is freeform text in the source system**. Sections are carried through as text without parsing, structure extraction or content validation, and the model must tolerate a section being empty, inconsistently formatted, or carrying markup from the source.
+The **section types are known and fixed**; the **content within each is free-form text in the source system**. Sections are carried through as text without parsing, structure extraction or content validation, and the model must tolerate a section being empty, inconsistently formatted, or carrying markup from the source.
 
 Modelled as typed rows rather than fixed columns so that a new section type can be added without a structural change.
 
 | Attribute |
 |---|
 | Section type |
-| Freeform text content |
+| Free-form text content |
 | Display order |
 
 **DELIVERY_HOURS**
@@ -292,7 +292,7 @@ Attributes held on MODULE alongside these: graded or ungraded, pass standard, wh
 
 **Structured and unstructured content coexist on a module**
 
-A module carries both, and the boundary does not fall neatly between sections — it runs *through* them. Several sections pair a freeform narrative with a structured table, so a section cannot be treated as wholly one or the other.
+A module carries both, and the boundary does not fall neatly between sections — it runs *through* them. Several sections pair a free-form narrative with a structured table, so a section cannot be treated as wholly one or the other.
 
 | Section | Structured | Unstructured |
 |---|---|---|
@@ -418,7 +418,7 @@ Three read-only views, written by Bona Fide NGO and deployed by MU into the acad
 
 Placing the business logic in views on the source side keeps the integration layer thin and leaves the interpretation of the curriculum where the domain knowledge sits.
 
-**Open point:** the views originate with Bona Fide NGO but will sit inside MU's database under MU's change control. Maintenance responsibility when the academic database schema changes, and accountability for a view resides with MU.
+**Open point:** the views originate with Bona Fide NGO but will sit inside MU's database under MU's change control. Maintenance responsibility when the academic database schema changes, and accountability if a view breaks after an upgrade, need to be agreed.
 
 #### Runtime integrations
 
@@ -444,8 +444,8 @@ Validation against source will almost certainly change some cardinalities and ad
 | Source database, source views, or connector become unavailable | Decoupling the source database from the SaaS solution enable continuity of access to the data from the Web, even in the event of missing the source DB or ODBC. Keep a previously published dataset available; monitor synchronisation health; define an escalation and recovery process | Low to Medium |
 | VPN becomes unavailable | Use a stable and standard Site-To-Site VPN to be implemented, aimed to reduce complex networking configurations and limiting to DB tunneling only. The Saas decoupled solution enable continuity of access to the data from the Web, even in the event of missing the VPN | Low to Medium |
 | Source schema or view changes | Version and document the integration contract; test changes before deployment; notify the Stewardship team of planned changes | Medium |
-| Incomplete or invalid source data | Validate complete data transfer to staging before promotion; reject or quarantine failed imports; provide actionable error logs | Medium |
-| Duplicate or overlapping synchronisations | Use job locking to prevent concurrent runs from corrupting the published dataset | Medium |
+| Incomplete or invalid source data | Validate data in staging before promotion; reject or quarantine failed imports; provide actionable error logs | Medium |
+| Duplicate or overlapping synchronisations | Use job locking or idempotent processing to prevent concurrent runs from corrupting the published dataset | Medium |
 | Credentials are compromised | Use dedicated least-privilege credentials; restrict source access by network and database object | High |
 | Sensitive data is transferred unintentionally | Minimise fields at source; use approved views; apply data validation and privacy review; avoid unnecessary retention | High |
 | Rollback data is unavailable when required | Define retention, backup, and versioning policies; test restoration procedures periodically | Medium |

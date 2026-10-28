@@ -8,7 +8,7 @@ The following Personas have been identified to support a healthy and user-centri
 - [System Administrator](#System-Administrator) 
 
 ## Public User
-General users who access public academic porgrammes without personalized features. They benefit from easily accessible information on programmes, pathways, subjects and modules. This group includes current students, parents, and other interested parties who need an overview of the institution's academic courses. Their primary requirement is easy access to comprehensive information without needing a login.
+General users who access public academic programmes without personalized features. They benefit from easily accessible information on programmes, pathways, subjects and modules. This group includes current students, parents, and other interested parties who need an overview of the institution's academic courses. Their primary requirement is easy access to comprehensive information without needing a login.
 
 ## Student
 Enrolled students with personalized access through Single Sign-On (SSO). Although there is currently no requirement to distinguish the Enrolled Student persona from the Public User persona, it is useful to identify it separately to support future SSO integration. This will enable secure and seamless access to each student's academic course information.

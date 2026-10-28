@@ -21,7 +21,7 @@ The application must be capable of reading from a bespoke academic database, and
 - Universal Data Interface: A universal data interface is required to normalize non-standard data feeds and sources, ensuring compatibility and reliability. 
 
 **Sponsor obs.**
-- Risk Minimization: The system should enable the integration of academic data from a custom datamodel while minimizing the risks associated with unconventional data changes. The decoupling of source of data and the presentatin layer to be implemented.
+- Risk Minimization: The system should enable the integration of academic data from a custom datamodel while minimizing the risks associated with unconventional data changes. The decoupling of source of data and the presentation layer to be implemented.
 
 ## Accessibility `HP`
 The application must meet the accessibility standard [WCAG 2.1](https://www.w3.org/WAI/WCAG22/quickref/?versions=2.1) up to level **AA**.
@@ -58,7 +58,7 @@ N.B. The interface may return an error if no programme is found when changing ac
 
 **Sponsor obs.** `HP`
 - No prospective data should be displayed against the subjects.
-- Data should be formatted according to the original styling coming from the acadmeic database.
+- Data should be formatted according to the original styling coming from the academic database.
 
 ## Module `HP`
 The Module interface allows a user user to view the academic data associated to a specific module and to eventually link to the relevant timetable, as well as to switch between academic years. 
@@ -73,19 +73,19 @@ N.B. The interface may return an error if no module is found when changing acade
 
 **Sponsor obs.** `HP`
 - No prospective data should be displayed against the modules.
-- Data should be formatted according to the original styling coming from the acadmeic database.
+- Data should be formatted according to the original styling coming from the academic database.
 
 ## Share / Link `HP`
 Implement a service to share public data via mobile and desktop. On mobile, use native sharing features (e.g., WhatsApp, Messenger); on desktops, provide shareable links.
 
 ## Timetable link `HP`
-While embedding timetables may sounds desirable, it must be balanced with displaying issues and security concerns, so a strategy using standard links is more suitable, sutainable and secure. The system must integrate with the [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud) to communicate via APIs and generate a link to the Timebable under each Module, when available.
+While embedding timetables may sounds desirable, it must be balanced with displaying issues and security concerns, so a strategy using standard links is more suitable, sustainable and secure. The system must integrate with the [Open Timetable Cloud](https://github.com/bonafide-ngo/opentimetable-cloud) to communicate via APIs and generate a link to the Timetable under each Module, when available.
 
 ## Print / PDF `HP`
 Enable printing and PDF exporting through the native browser interface.
 
 **Steward obs.**
-- Third-party Export to PDF features are unnecessary with modern browser capabilities. Considering a mobile-first approach, the Export to PDF has been surpassed by native screenshots and screensharing feaures.
+- Third-party Export to PDF features are unnecessary with modern browser capabilities. Considering a mobile-first approach, the Export to PDF has been surpassed by native screenshots and screensharing features.
 
 ## Draft View `HP` 
 Allow Admin users (Curriculum Office and System Administrators) to enable a Draft View for the new academic year. 
@@ -94,13 +94,13 @@ Allow Admin users (Curriculum Office and System Administrators) to enable a Draf
 - This feature would allow Department Staff and Curriculum Office to preview the programmes for the upcoming academic year, minimising publishing risks.
 
 ## Management `HP`
-Implement a `Management` interface with access restricted to the Curriculum Office and System Administrators only. This interface will be used to monitor the system and configure the application form a business prospective, as required in due course, such as enabling/disabling the access to system, running manual synchs.
+Implement a `Management` interface with access restricted to the Curriculum Office and System Administrators only. This interface will be used to monitor the system and configure the application form a business prospective, as required in due course, such as enabling/disabling the access to system, running manual syncs.
 
 **Steward obs.**
 - A simple system administration approach is recommended, as configuration changes are infrequent.
 
 **Sponsor obs.**
-- A management interface would be ideal, but a trade off between semplicity, cost and effictiveness must be found.
+- A management interface would be ideal, but a trade off between simplicity, cost and effectiveness must be found.
 - Have a history of published/synced academic data with the option to rollback to a specific point in time (aka `time-machine`)
 - Have the option to suspend / restart on-demand the automated publishing/syncing of academic data
 
@@ -112,7 +112,7 @@ Implement an `Admin` interface with access restricted to System Administrators o
 
 ## Reporting `HP`
 Implementing an automated reporting system to inform about the health status of the system, including the prompt notification of issues.
-Get indepth analytics about the usage of the app, trends and behavious. Consider integrating a cookie-less analytics system to optimise reporting and minize the impact on user privacy and GDPR implications.
+Get in-depth analytics about the usage of the app, trends and behaviour. Consider integrating a cookie-less analytics system to optimise reporting and minimise the impact on user privacy and GDPR implications.
 
 - Ability to access raw data from Tracing `LP`
 - Build automated outputs (eg. graphs) reporting `LP`
@@ -121,14 +121,14 @@ Get indepth analytics about the usage of the app, trends and behavious. Consider
 ### Analytics
 Evaluating the implementation of a cookie-less analytics service is crucial for monitoring the usage of the timetable application. 
 
-- GoAccess `LP` (not avaialble in a load balanced environment or for a continuous availability architecture)
+- GoAccess `LP` (not available in a load balanced environment or for a continuous availability architecture)
 - Matomo `HP`
 
 **Sponsor obs.**
 - Privacy Compliance: By not relying on cookies, the service aligns with GDPR and other privacy regulations, ensuring users' personal data is protected.
 - User Experience: Simplifies the user experience by removing cookie consent prompts, leading to a smoother interaction with the application.
 - Insightful Data: Facilitates comprehensive tracking of user interactions and traffic patterns without compromising privacy, providing valuable insights into how the service is used.
-- Targeted Enhancements: Enables data-driven decisions to improve and optimize the application based on user behavior and preferences.
+- Targeted Enhancements: Enables data-driven decisions to improve and optimize the application based on user behaviour and preferences.
 
 ## Mobile First `HP`
 A mobile-first approach delivered through a responsive web application eliminates the need for native mobile apps. This reduces development and maintenance costs while avoiding cross-platform compatibility issues.

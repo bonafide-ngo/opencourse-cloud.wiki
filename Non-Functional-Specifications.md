@@ -129,7 +129,7 @@ When Open Course Cloud is deployed with [Open Timetable Cloud](https://github.co
 
 ### Recovery Time Objective (RTO)
 
-By availing of a consolidated Disaster Recovery (DR) solutions avaialable for virtual environments, it is possibile to optimise the service level for `High Availability` and minimise the duration of time within which the business process must be restored after a disaster in order to avoid unacceptable consequences associated with a break in continuity.
+By availing of a consolidated Disaster Recovery (DR) solutions available for virtual environments, it is possible to optimise the service level for `High Availability` and minimise the duration of time within which the business process must be restored after a disaster in order to avoid unacceptable consequences associated with a break in continuity.
 
 The deployment should define an RTO for the service. Virtualisation snapshots, automated backup and restore may reduce recovery time, but the achievable RTO depends on the hosting environment and the size and availability of the required data.
 
@@ -223,7 +223,7 @@ Analytics may be integrated to understand system usage and operational behaviour
 
 Potential tools include:
 
-- [GoAccess](https://goaccess.io/) designed to be a fast log analyzer to view Server tier statistics
+- [GoAccess](https://goaccess.io/) designed to be a fast log analyser to view Server tier statistics
 - [Matomo](https://matomo.org/) a cookie-less alternative to Google Analytics that protects data and users' privacy
 
 Analytics must not be enabled or configured in a way that conflicts with consent requirements, institutional policy, or applicable data-protection obligations.
@@ -323,11 +323,11 @@ The project codebase should provide sufficient documentation for reliable operat
 Documentation should cover:
 
 - Codebase structure.
-- Pre-requisits.
+- Pre-requisites.
 - Deployment hardening.
 - Optional Integrations.
 - Configuration and secrets.
-- API bootstraping.
+- API bootstrapping.
 - API automation.
 - Data model/schema.
 
